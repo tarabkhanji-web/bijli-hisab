@@ -1,0 +1,6 @@
+{
+  "name": "Bijli Hisab",
+  "description": "Bijli Hisab | بجلی حساب — Pakistan's Smart Electricity & Solar Companion: official DISCO bill check, QR & AI bill scanner, 3-4 year archive, Fair Bill Analyzer, Solar Energy Center, and bilingual Urdu/English accessibility.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

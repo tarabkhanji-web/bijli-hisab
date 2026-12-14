@@ -1,0 +1,55 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Bijli Hisab user profile linking Gmail account, masked CNIC username, active DISCO zone, reference number, and meter location.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID matching the document ID" },
+        "email": { "type": "string", "description": "Signed-in Gmail address" },
+        "displayName": { "type": "string", "description": "Google account display name" },
+        "cnicMasked": { "type": "string", "description": "Masked 13-digit Pakistani CNIC username (e.g. 36302-*******-1)" },
+        "cnicDistrict": { "type": "string", "description": "Inferred city or district from NADRA CNIC prefix" },
+        "cnicProvince": { "type": "string", "description": "Inferred province from NADRA CNIC prefix" },
+        "selectedDisco": { "type": "string", "description": "Active DISCO code (e.g. LESCO, MEPCO, KE)" },
+        "selectedZoneLabel": { "type": "string", "description": "Selected province/city/zone label" },
+        "languageCode": { "type": "string", "description": "Preferred app language code (ur or en)" },
+        "referenceNumber": { "type": "string", "description": "Consumer electricity reference or account number" },
+        "meterLocation": { "type": "string", "description": "Physical meter installation address or landmark" },
+        "lastReadingDateMillis": { "type": "integer", "description": "Epoch milliseconds of latest meter reading" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Profile creation server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Profile update server timestamp" }
+      },
+      "required": ["uid", "selectedDisco", "languageCode", "createdAt", "updatedAt"]
+    },
+    "MeterCloudBackup": {
+      "title": "MeterCloudBackup",
+      "description": "User-owned electricity meter profile metadata synced across devices.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "label": { "type": "string", "description": "Meter display label" },
+        "discoCode": { "type": "string", "description": "DISCO company code" },
+        "categoryCode": { "type": "string", "description": "Tariff consumer category code" },
+        "referenceNumber": { "type": "string", "description": "Consumer electricity reference number" },
+        "meterLocation": { "type": "string", "description": "Meter installation location or landmark" },
+        "lastReadingDateMillis": { "type": "integer", "description": "Latest reading epoch timestamp" },
+        "monthlyBudgetPkr": { "type": "number", "description": "Monthly electricity budget target in PKR" },
+        "dueDayOfMonth": { "type": "integer", "description": "Expected bill due day of month" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "label", "discoCode", "categoryCode", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user identity, masked CNIC username, Gmail link, and active DISCO zone profile."
+    },
+    "/users/{userId}/meters/{meterId}": {
+      "schema": { "$ref": "#/entities/MeterCloudBackup" },
+      "description": "Private cloud backup of user meter profiles, locations, and reference numbers."
+    }
+  }
+}

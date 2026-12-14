@@ -1,0 +1,148 @@
+{
+  "version": "2026.07.1",
+  "disclaimer": "Illustrative reference schedules for calculation transparency. Official NEPRA/DISCO tariffs vary by revision and consumer eligibility. Edit any value directly in Tariff Settings.",
+  "schedules": [
+    {
+      "disco": "LESCO",
+      "category": "LIFELINE",
+      "effectiveDate": "2026-07-01",
+      "source": "Illustrative Reference (User-Editable) — Verify NEPRA/LESCO Schedule",
+      "isVerifiedOfficial": false,
+      "fixedChargePkr": 0.0,
+      "fpaPerUnitPkr": 0.0,
+      "qtrPerUnitPkr": 0.0,
+      "fcSurchargePerUnitPkr": 0.43,
+      "gstPercent": 0.0,
+      "electricityDutyPercent": 1.5,
+      "ptvFeePkr": 35.0,
+      "peakRatePkr": 0.0,
+      "offPeakRatePkr": 0.0,
+      "notes": "Lifeline applies to single-phase domestic consumers strictly up to 50 or 100 units/month per DISCO eligibility.",
+      "slabs": [
+        { "fromUnit": 1, "toUnitInclusive": 50, "ratePerUnitPkr": 3.95 },
+        { "fromUnit": 51, "toUnitInclusive": 100, "ratePerUnitPkr": 7.74 },
+        { "fromUnit": 101, "toUnitInclusive": null, "ratePerUnitPkr": 22.44 }
+      ]
+    },
+    {
+      "disco": "LESCO",
+      "category": "PROTECTED",
+      "effectiveDate": "2026-07-01",
+      "source": "Illustrative Reference (User-Editable) — Verify NEPRA/LESCO Schedule",
+      "isVerifiedOfficial": false,
+      "fixedChargePkr": 200.0,
+      "fpaPerUnitPkr": 1.85,
+      "qtrPerUnitPkr": 1.72,
+      "fcSurchargePerUnitPkr": 3.23,
+      "gstPercent": 18.0,
+      "electricityDutyPercent": 1.5,
+      "ptvFeePkr": 35.0,
+      "peakRatePkr": 0.0,
+      "offPeakRatePkr": 0.0,
+      "notes": "Protected status requires <= 200 units consistently over the past 6 consecutive months. Crossing 200 units shifts status to Non-Protected.",
+      "slabs": [
+        { "fromUnit": 1, "toUnitInclusive": 100, "ratePerUnitPkr": 10.54 },
+        { "fromUnit": 101, "toUnitInclusive": 200, "ratePerUnitPkr": 13.01 },
+        { "fromUnit": 201, "toUnitInclusive": null, "ratePerUnitPkr": 34.26 }
+      ]
+    },
+    {
+      "disco": "LESCO",
+      "category": "NON_PROTECTED",
+      "effectiveDate": "2026-07-01",
+      "source": "Illustrative Reference (User-Editable) — Verify NEPRA/LESCO Schedule",
+      "isVerifiedOfficial": false,
+      "fixedChargePkr": 400.0,
+      "fpaPerUnitPkr": 2.45,
+      "qtrPerUnitPkr": 1.72,
+      "fcSurchargePerUnitPkr": 3.23,
+      "gstPercent": 18.0,
+      "electricityDutyPercent": 1.5,
+      "ptvFeePkr": 35.0,
+      "peakRatePkr": 48.0,
+      "offPeakRatePkr": 41.68,
+      "notes": "Standard Non-Protected residential slabs. Above 700 units or 3-phase ToU meters may use Peak/Off-Peak rates.",
+      "slabs": [
+        { "fromUnit": 1, "toUnitInclusive": 100, "ratePerUnitPkr": 22.44 },
+        { "fromUnit": 101, "toUnitInclusive": 200, "ratePerUnitPkr": 28.91 },
+        { "fromUnit": 201, "toUnitInclusive": 300, "ratePerUnitPkr": 33.10 },
+        { "fromUnit": 301, "toUnitInclusive": 400, "ratePerUnitPkr": 37.99 },
+        { "fromUnit": 401, "toUnitInclusive": 500, "ratePerUnitPkr": 40.20 },
+        { "fromUnit": 501, "toUnitInclusive": 600, "ratePerUnitPkr": 41.62 },
+        { "fromUnit": 601, "toUnitInclusive": 700, "ratePerUnitPkr": 42.76 },
+        { "fromUnit": 701, "toUnitInclusive": null, "ratePerUnitPkr": 47.69 }
+      ]
+    },
+    {
+      "disco": "MEPCO",
+      "category": "LIFELINE",
+      "effectiveDate": "2026-07-01",
+      "source": "Illustrative Reference (User-Editable) — Verify NEPRA/MEPCO Schedule",
+      "isVerifiedOfficial": false,
+      "fixedChargePkr": 0.0,
+      "fpaPerUnitPkr": 0.0,
+      "qtrPerUnitPkr": 0.0,
+      "fcSurchargePerUnitPkr": 0.43,
+      "gstPercent": 0.0,
+      "electricityDutyPercent": 1.5,
+      "ptvFeePkr": 35.0,
+      "peakRatePkr": 0.0,
+      "offPeakRatePkr": 0.0,
+      "notes": "MEPCO Lifeline domestic category (<= 50 / <= 100 units).",
+      "slabs": [
+        { "fromUnit": 1, "toUnitInclusive": 50, "ratePerUnitPkr": 3.95 },
+        { "fromUnit": 51, "toUnitInclusive": 100, "ratePerUnitPkr": 7.74 },
+        { "fromUnit": 101, "toUnitInclusive": null, "ratePerUnitPkr": 22.44 }
+      ]
+    },
+    {
+      "disco": "MEPCO",
+      "category": "PROTECTED",
+      "effectiveDate": "2026-07-01",
+      "source": "Illustrative Reference (User-Editable) — Verify NEPRA/MEPCO Schedule",
+      "isVerifiedOfficial": false,
+      "fixedChargePkr": 200.0,
+      "fpaPerUnitPkr": 1.90,
+      "qtrPerUnitPkr": 1.72,
+      "fcSurchargePerUnitPkr": 3.23,
+      "gstPercent": 18.0,
+      "electricityDutyPercent": 1.5,
+      "ptvFeePkr": 35.0,
+      "peakRatePkr": 0.0,
+      "offPeakRatePkr": 0.0,
+      "notes": "MEPCO Protected domestic schedule (<= 200 units/month for 6 consecutive months).",
+      "slabs": [
+        { "fromUnit": 1, "toUnitInclusive": 100, "ratePerUnitPkr": 10.54 },
+        { "fromUnit": 101, "toUnitInclusive": 200, "ratePerUnitPkr": 13.01 },
+        { "fromUnit": 201, "toUnitInclusive": null, "ratePerUnitPkr": 34.26 }
+      ]
+    },
+    {
+      "disco": "MEPCO",
+      "category": "NON_PROTECTED",
+      "effectiveDate": "2026-07-01",
+      "source": "Illustrative Reference (User-Editable) — Verify NEPRA/MEPCO Schedule",
+      "isVerifiedOfficial": false,
+      "fixedChargePkr": 400.0,
+      "fpaPerUnitPkr": 2.55,
+      "qtrPerUnitPkr": 1.72,
+      "fcSurchargePerUnitPkr": 3.23,
+      "gstPercent": 18.0,
+      "electricityDutyPercent": 1.5,
+      "ptvFeePkr": 35.0,
+      "peakRatePkr": 48.0,
+      "offPeakRatePkr": 41.68,
+      "notes": "MEPCO Non-Protected residential slabs. Verify local FPA/QTR adjustments on your latest MEPCO bill.",
+      "slabs": [
+        { "fromUnit": 1, "toUnitInclusive": 100, "ratePerUnitPkr": 22.44 },
+        { "fromUnit": 101, "toUnitInclusive": 200, "ratePerUnitPkr": 28.91 },
+        { "fromUnit": 201, "toUnitInclusive": 300, "ratePerUnitPkr": 33.10 },
+        { "fromUnit": 301, "toUnitInclusive": 400, "ratePerUnitPkr": 37.99 },
+        { "fromUnit": 401, "toUnitInclusive": 500, "ratePerUnitPkr": 40.20 },
+        { "fromUnit": 501, "toUnitInclusive": 600, "ratePerUnitPkr": 41.62 },
+        { "fromUnit": 601, "toUnitInclusive": 700, "ratePerUnitPkr": 42.76 },
+        { "fromUnit": 701, "toUnitInclusive": null, "ratePerUnitPkr": 47.69 }
+      ]
+    }
+  ]
+}

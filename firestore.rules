@@ -1,0 +1,94 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function validStr(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isValidUserProfile(data, userId) {
+      let allowedKeys = [
+        'uid', 'email', 'displayName', 'cnicMasked', 'cnicDistrict', 'cnicProvince',
+        'selectedDisco', 'selectedZoneLabel', 'languageCode', 'referenceNumber',
+        'meterLocation', 'lastReadingDateMillis', 'createdAt', 'updatedAt'
+      ];
+      return data.keys().hasOnly(allowedKeys)
+        && data.keys().hasAll(['uid', 'selectedDisco', 'languageCode', 'createdAt', 'updatedAt'])
+        && data.uid == userId
+        && validStr(data.selectedDisco, 16)
+        && data.selectedDisco.size() >= 2
+        && validStr(data.languageCode, 8)
+        && (data.languageCode == 'ur' || data.languageCode == 'en')
+        && (!('email' in data) || validStr(data.email, 160))
+        && (!('displayName' in data) || validStr(data.displayName, 120))
+        && (!('cnicMasked' in data) || validStr(data.cnicMasked, 32))
+        && (!('cnicDistrict' in data) || validStr(data.cnicDistrict, 80))
+        && (!('cnicProvince' in data) || validStr(data.cnicProvince, 60))
+        && (!('selectedZoneLabel' in data) || validStr(data.selectedZoneLabel, 100))
+        && (!('referenceNumber' in data) || validStr(data.referenceNumber, 32))
+        && (!('meterLocation' in data) || validStr(data.meterLocation, 160))
+        && (!('lastReadingDateMillis' in data) || (data.lastReadingDateMillis is int && data.lastReadingDateMillis >= 0))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMeterRecord(data, userId) {
+      let allowedKeys = [
+        'ownerUid', 'label', 'discoCode', 'categoryCode', 'referenceNumber',
+        'meterLocation', 'lastReadingDateMillis', 'monthlyBudgetPkr',
+        'dueDayOfMonth', 'createdAt', 'updatedAt'
+      ];
+      return data.keys().hasOnly(allowedKeys)
+        && data.keys().hasAll(['ownerUid', 'label', 'discoCode', 'categoryCode', 'createdAt', 'updatedAt'])
+        && data.ownerUid == userId
+        && validStr(data.label, 100)
+        && data.label.size() > 0
+        && validStr(data.discoCode, 16)
+        && validStr(data.categoryCode, 24)
+        && (!('referenceNumber' in data) || validStr(data.referenceNumber, 32))
+        && (!('meterLocation' in data) || validStr(data.meterLocation, 160))
+        && (!('lastReadingDateMillis' in data) || (data.lastReadingDateMillis is int && data.lastReadingDateMillis >= 0))
+        && (!('monthlyBudgetPkr' in data) || (data.monthlyBudgetPkr is number && data.monthlyBudgetPkr >= 0))
+        && (!('dueDayOfMonth' in data) || (data.dueDayOfMonth is int && data.dueDayOfMonth >= 1 && data.dueDayOfMonth <= 31))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && isValidUserProfile(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && isValidUserProfile(request.resource.data, userId)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['uid', 'createdAt']);
+      allow delete: if isOwner(userId);
+
+      match /meters/{meterId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidMeterRecord(request.resource.data, userId);
+        allow update: if isOwner(userId)
+          && isValidMeterRecord(request.resource.data, userId)
+          && request.resource.data.ownerUid == resource.data.ownerUid
+          && request.resource.data.createdAt == resource.data.createdAt
+          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['ownerUid', 'createdAt']);
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
